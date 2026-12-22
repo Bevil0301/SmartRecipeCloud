@@ -1,0 +1,1992 @@
+{
+  "samples": [
+    {
+      "file_name": "01_highlands_coffee.png",
+      "sha256": "7905a61ae5a93723b3f86da65cccb6d3f164203a254ecd82ce49aac6a362a771",
+      "expected_category": "FOOD_BEVERAGE",
+      "expected_merchant": "Highlands Coffee - Nguyễn Huệ",
+      "expected_date": "2026-09-12",
+      "expected_total": 138000,
+      "expected_confidence": 97.5,
+      "is_low_confidence": false,
+      "textract_response": {
+        "DocumentMetadata": {
+          "Pages": 1
+        },
+        "ExpenseDocuments": [
+          {
+            "ExpenseIndex": 1,
+            "SummaryFields": [
+              {
+                "Type": {
+                  "Text": "VENDOR_NAME",
+                  "Confidence": 97.5
+                },
+                "ValueDetection": {
+                  "Text": "Highlands Coffee - Nguyễn Huệ",
+                  "Confidence": 97.5
+                }
+              },
+              {
+                "Type": {
+                  "Text": "INVOICE_RECEIPT_DATE",
+                  "Confidence": 96.8
+                },
+                "ValueDetection": {
+                  "Text": "2026-09-12",
+                  "Confidence": 96.8
+                }
+              },
+              {
+                "Type": {
+                  "Text": "INVOICE_RECEIPT_ID",
+                  "Confidence": 96.8
+                },
+                "ValueDetection": {
+                  "Text": "HC-20260912-0142",
+                  "Confidence": 96.8
+                }
+              },
+              {
+                "Type": {
+                  "Text": "TOTAL",
+                  "Confidence": 98.2
+                },
+                "ValueDetection": {
+                  "Text": "138.000 VND",
+                  "Confidence": 98.2
+                }
+              },
+              {
+                "Type": {
+                  "Text": "CURRENCY",
+                  "Confidence": 99.1
+                },
+                "ValueDetection": {
+                  "Text": "VND",
+                  "Confidence": 99.1
+                }
+              }
+            ],
+            "LineItemGroups": [
+              {
+                "LineItemGroupIndex": 1,
+                "LineItems": [
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 97.5
+                        },
+                        "ValueDetection": {
+                          "Text": "Phin Sữa Đá (L)",
+                          "Confidence": 97.5
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 96.8
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 96.8
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 98.2
+                        },
+                        "ValueDetection": {
+                          "Text": "45.000",
+                          "Confidence": 98.2
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 98.2
+                        },
+                        "ValueDetection": {
+                          "Text": "45.000",
+                          "Confidence": 98.2
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 97.5
+                        },
+                        "ValueDetection": {
+                          "Text": "Trà Sen Vàng (M)",
+                          "Confidence": 97.5
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 96.8
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 96.8
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 98.2
+                        },
+                        "ValueDetection": {
+                          "Text": "55.000",
+                          "Confidence": 98.2
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 98.2
+                        },
+                        "ValueDetection": {
+                          "Text": "55.000",
+                          "Confidence": 98.2
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 97.5
+                        },
+                        "ValueDetection": {
+                          "Text": "Bánh Mì Que Pate",
+                          "Confidence": 97.5
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 96.8
+                        },
+                        "ValueDetection": {
+                          "Text": "2",
+                          "Confidence": 96.8
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 98.2
+                        },
+                        "ValueDetection": {
+                          "Text": "19.000",
+                          "Confidence": 98.2
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 98.2
+                        },
+                        "ValueDetection": {
+                          "Text": "38.000",
+                          "Confidence": 98.2
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "BlocksCount": 42
+          }
+        ]
+      }
+    },
+    {
+      "file_name": "02_winmart_groceries.png",
+      "sha256": "f89095333a90b8c315ec12b796b1237548c777806619413b20ff8105cc76d9e6",
+      "expected_category": "GROCERIES",
+      "expected_merchant": "WinMart+ Lê Văn Sỹ",
+      "expected_date": "2026-09-24",
+      "expected_total": 245000,
+      "expected_confidence": 96.63,
+      "is_low_confidence": false,
+      "textract_response": {
+        "DocumentMetadata": {
+          "Pages": 1
+        },
+        "ExpenseDocuments": [
+          {
+            "ExpenseIndex": 1,
+            "SummaryFields": [
+              {
+                "Type": {
+                  "Text": "VENDOR_NAME",
+                  "Confidence": 96.4
+                },
+                "ValueDetection": {
+                  "Text": "WinMart+ Lê Văn Sỹ",
+                  "Confidence": 96.4
+                }
+              },
+              {
+                "Type": {
+                  "Text": "INVOICE_RECEIPT_DATE",
+                  "Confidence": 95.9
+                },
+                "ValueDetection": {
+                  "Text": "2026-09-24",
+                  "Confidence": 95.9
+                }
+              },
+              {
+                "Type": {
+                  "Text": "INVOICE_RECEIPT_ID",
+                  "Confidence": 95.9
+                },
+                "ValueDetection": {
+                  "Text": "WM-20260924-0891",
+                  "Confidence": 95.9
+                }
+              },
+              {
+                "Type": {
+                  "Text": "TOTAL",
+                  "Confidence": 97.6
+                },
+                "ValueDetection": {
+                  "Text": "245.000 VND",
+                  "Confidence": 97.6
+                }
+              },
+              {
+                "Type": {
+                  "Text": "CURRENCY",
+                  "Confidence": 99.1
+                },
+                "ValueDetection": {
+                  "Text": "VND",
+                  "Confidence": 99.1
+                }
+              }
+            ],
+            "LineItemGroups": [
+              {
+                "LineItemGroupIndex": 1,
+                "LineItems": [
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 96.4
+                        },
+                        "ValueDetection": {
+                          "Text": "Sữa tươi Vinamilk 1L",
+                          "Confidence": 96.4
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 95.9
+                        },
+                        "ValueDetection": {
+                          "Text": "2",
+                          "Confidence": 95.9
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 97.6
+                        },
+                        "ValueDetection": {
+                          "Text": "34.000",
+                          "Confidence": 97.6
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 97.6
+                        },
+                        "ValueDetection": {
+                          "Text": "68.000",
+                          "Confidence": 97.6
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 96.4
+                        },
+                        "ValueDetection": {
+                          "Text": "Trứng gà ta vỉ 10 quả",
+                          "Confidence": 96.4
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 95.9
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 95.9
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 97.6
+                        },
+                        "ValueDetection": {
+                          "Text": "38.000",
+                          "Confidence": 97.6
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 97.6
+                        },
+                        "ValueDetection": {
+                          "Text": "38.000",
+                          "Confidence": 97.6
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 96.4
+                        },
+                        "ValueDetection": {
+                          "Text": "Gạo ST25 túi 2kg",
+                          "Confidence": 96.4
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 95.9
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 95.9
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 97.6
+                        },
+                        "ValueDetection": {
+                          "Text": "89.000",
+                          "Confidence": 97.6
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 97.6
+                        },
+                        "ValueDetection": {
+                          "Text": "89.000",
+                          "Confidence": 97.6
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 96.4
+                        },
+                        "ValueDetection": {
+                          "Text": "Nước mắm Nam Ngư 750ml",
+                          "Confidence": 96.4
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 95.9
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 95.9
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 97.6
+                        },
+                        "ValueDetection": {
+                          "Text": "50.000",
+                          "Confidence": 97.6
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 97.6
+                        },
+                        "ValueDetection": {
+                          "Text": "50.000",
+                          "Confidence": 97.6
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "BlocksCount": 48
+          }
+        ]
+      }
+    },
+    {
+      "file_name": "03_petrolimex_transport.png",
+      "sha256": "b312a412a19bd140ea212994266627682c36162a8c4aa837627217dc10509000",
+      "expected_category": "TRANSPORT",
+      "expected_merchant": "Cửa hàng Xăng dầu Petrolimex Số 12",
+      "expected_date": "2026-10-05",
+      "expected_total": 165000,
+      "expected_confidence": 96.37,
+      "is_low_confidence": false,
+      "textract_response": {
+        "DocumentMetadata": {
+          "Pages": 1
+        },
+        "ExpenseDocuments": [
+          {
+            "ExpenseIndex": 1,
+            "SummaryFields": [
+              {
+                "Type": {
+                  "Text": "VENDOR_NAME",
+                  "Confidence": 95.8
+                },
+                "ValueDetection": {
+                  "Text": "Cửa hàng Xăng dầu Petrolimex Số 12",
+                  "Confidence": 95.8
+                }
+              },
+              {
+                "Type": {
+                  "Text": "INVOICE_RECEIPT_DATE",
+                  "Confidence": 96.2
+                },
+                "ValueDetection": {
+                  "Text": "2026-10-05",
+                  "Confidence": 96.2
+                }
+              },
+              {
+                "Type": {
+                  "Text": "INVOICE_RECEIPT_ID",
+                  "Confidence": 96.2
+                },
+                "ValueDetection": {
+                  "Text": "PLX-20261005-0317",
+                  "Confidence": 96.2
+                }
+              },
+              {
+                "Type": {
+                  "Text": "TOTAL",
+                  "Confidence": 97.1
+                },
+                "ValueDetection": {
+                  "Text": "165.000 VND",
+                  "Confidence": 97.1
+                }
+              },
+              {
+                "Type": {
+                  "Text": "CURRENCY",
+                  "Confidence": 99.1
+                },
+                "ValueDetection": {
+                  "Text": "VND",
+                  "Confidence": 99.1
+                }
+              }
+            ],
+            "LineItemGroups": [
+              {
+                "LineItemGroupIndex": 1,
+                "LineItems": [
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 95.8
+                        },
+                        "ValueDetection": {
+                          "Text": "Xăng RON 95-III (4.5 Lít)",
+                          "Confidence": 95.8
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 96.2
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 96.2
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 97.1
+                        },
+                        "ValueDetection": {
+                          "Text": "98.000",
+                          "Confidence": 97.1
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 97.1
+                        },
+                        "ValueDetection": {
+                          "Text": "98.000",
+                          "Confidence": 97.1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 95.8
+                        },
+                        "ValueDetection": {
+                          "Text": "Nhớt xe máy Castrol Power1",
+                          "Confidence": 95.8
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 96.2
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 96.2
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 97.1
+                        },
+                        "ValueDetection": {
+                          "Text": "67.000",
+                          "Confidence": 97.1
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 97.1
+                        },
+                        "ValueDetection": {
+                          "Text": "67.000",
+                          "Confidence": 97.1
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "BlocksCount": 36
+          }
+        ]
+      }
+    },
+    {
+      "file_name": "04_evn_electricity.png",
+      "sha256": "803dd2bc43ae9968c734c14f09139572cb992a4950e1323d7ef70ba38e279a19",
+      "expected_category": "UTILITIES",
+      "expected_merchant": "Điện lực TP.HCM - EVN HCMC",
+      "expected_date": "2026-10-18",
+      "expected_total": 485000,
+      "expected_confidence": 97.23,
+      "is_low_confidence": false,
+      "textract_response": {
+        "DocumentMetadata": {
+          "Pages": 1
+        },
+        "ExpenseDocuments": [
+          {
+            "ExpenseIndex": 1,
+            "SummaryFields": [
+              {
+                "Type": {
+                  "Text": "VENDOR_NAME",
+                  "Confidence": 97.2
+                },
+                "ValueDetection": {
+                  "Text": "Điện lực TP.HCM - EVN HCMC",
+                  "Confidence": 97.2
+                }
+              },
+              {
+                "Type": {
+                  "Text": "INVOICE_RECEIPT_DATE",
+                  "Confidence": 96.5
+                },
+                "ValueDetection": {
+                  "Text": "2026-10-18",
+                  "Confidence": 96.5
+                }
+              },
+              {
+                "Type": {
+                  "Text": "INVOICE_RECEIPT_ID",
+                  "Confidence": 96.5
+                },
+                "ValueDetection": {
+                  "Text": "EVN-20261018-7741",
+                  "Confidence": 96.5
+                }
+              },
+              {
+                "Type": {
+                  "Text": "TOTAL",
+                  "Confidence": 98.0
+                },
+                "ValueDetection": {
+                  "Text": "485.000 VND",
+                  "Confidence": 98.0
+                }
+              },
+              {
+                "Type": {
+                  "Text": "CURRENCY",
+                  "Confidence": 99.1
+                },
+                "ValueDetection": {
+                  "Text": "VND",
+                  "Confidence": 99.1
+                }
+              }
+            ],
+            "LineItemGroups": [
+              {
+                "LineItemGroupIndex": 1,
+                "LineItems": [
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 97.2
+                        },
+                        "ValueDetection": {
+                          "Text": "Tiền điện sinh hoạt (185 kWh)",
+                          "Confidence": 97.2
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 96.5
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 96.5
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 98.0
+                        },
+                        "ValueDetection": {
+                          "Text": "465.000",
+                          "Confidence": 98.0
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 98.0
+                        },
+                        "ValueDetection": {
+                          "Text": "465.000",
+                          "Confidence": 98.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 97.2
+                        },
+                        "ValueDetection": {
+                          "Text": "Phí dịch vụ thu hộ",
+                          "Confidence": 97.2
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 96.5
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 96.5
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 98.0
+                        },
+                        "ValueDetection": {
+                          "Text": "20.000",
+                          "Confidence": 98.0
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 98.0
+                        },
+                        "ValueDetection": {
+                          "Text": "20.000",
+                          "Confidence": 98.0
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "BlocksCount": 36
+          }
+        ]
+      }
+    },
+    {
+      "file_name": "05_phuc_long_coffee.png",
+      "sha256": "e57ca2e954e427c9e78ceb58144566f7384efbe8960a3120ba47dcdad4f899f4",
+      "expected_category": "FOOD_BEVERAGE",
+      "expected_merchant": "Phúc Long Coffee & Tea - Bitexco",
+      "expected_date": "2026-10-29",
+      "expected_total": 169000,
+      "expected_confidence": 96.53,
+      "is_low_confidence": false,
+      "textract_response": {
+        "DocumentMetadata": {
+          "Pages": 1
+        },
+        "ExpenseDocuments": [
+          {
+            "ExpenseIndex": 1,
+            "SummaryFields": [
+              {
+                "Type": {
+                  "Text": "VENDOR_NAME",
+                  "Confidence": 96.9
+                },
+                "ValueDetection": {
+                  "Text": "Phúc Long Coffee & Tea - Bitexco",
+                  "Confidence": 96.9
+                }
+              },
+              {
+                "Type": {
+                  "Text": "INVOICE_RECEIPT_DATE",
+                  "Confidence": 95.4
+                },
+                "ValueDetection": {
+                  "Text": "2026-10-29",
+                  "Confidence": 95.4
+                }
+              },
+              {
+                "Type": {
+                  "Text": "INVOICE_RECEIPT_ID",
+                  "Confidence": 95.4
+                },
+                "ValueDetection": {
+                  "Text": "PL-20261029-0529",
+                  "Confidence": 95.4
+                }
+              },
+              {
+                "Type": {
+                  "Text": "TOTAL",
+                  "Confidence": 97.3
+                },
+                "ValueDetection": {
+                  "Text": "169.000 VND",
+                  "Confidence": 97.3
+                }
+              },
+              {
+                "Type": {
+                  "Text": "CURRENCY",
+                  "Confidence": 99.1
+                },
+                "ValueDetection": {
+                  "Text": "VND",
+                  "Confidence": 99.1
+                }
+              }
+            ],
+            "LineItemGroups": [
+              {
+                "LineItemGroupIndex": 1,
+                "LineItems": [
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 96.9
+                        },
+                        "ValueDetection": {
+                          "Text": "Trà Đào Cam Sả (L)",
+                          "Confidence": 96.9
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 95.4
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 95.4
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 97.3
+                        },
+                        "ValueDetection": {
+                          "Text": "55.000",
+                          "Confidence": 97.3
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 97.3
+                        },
+                        "ValueDetection": {
+                          "Text": "55.000",
+                          "Confidence": 97.3
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 96.9
+                        },
+                        "ValueDetection": {
+                          "Text": "Trà Sữa Ô Long (L)",
+                          "Confidence": 96.9
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 95.4
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 95.4
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 97.3
+                        },
+                        "ValueDetection": {
+                          "Text": "59.000",
+                          "Confidence": 97.3
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 97.3
+                        },
+                        "ValueDetection": {
+                          "Text": "59.000",
+                          "Confidence": 97.3
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 96.9
+                        },
+                        "ValueDetection": {
+                          "Text": "Bánh Croissant Bơ Pháp",
+                          "Confidence": 96.9
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 95.4
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 95.4
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 97.3
+                        },
+                        "ValueDetection": {
+                          "Text": "55.000",
+                          "Confidence": 97.3
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 97.3
+                        },
+                        "ValueDetection": {
+                          "Text": "55.000",
+                          "Confidence": 97.3
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "BlocksCount": 42
+          }
+        ]
+      }
+    },
+    {
+      "file_name": "06_coopmart_groceries.png",
+      "sha256": "afde524802d6e2c084c2d94ed49887ac3fa1fc38d8ce7b2e4f2b967028b9a0f6",
+      "expected_category": "GROCERIES",
+      "expected_merchant": "Siêu thị Co.opmart Lý Thường Kiệt",
+      "expected_date": "2026-11-08",
+      "expected_total": 312000,
+      "expected_confidence": 96.27,
+      "is_low_confidence": false,
+      "textract_response": {
+        "DocumentMetadata": {
+          "Pages": 1
+        },
+        "ExpenseDocuments": [
+          {
+            "ExpenseIndex": 1,
+            "SummaryFields": [
+              {
+                "Type": {
+                  "Text": "VENDOR_NAME",
+                  "Confidence": 96.1
+                },
+                "ValueDetection": {
+                  "Text": "Siêu thị Co.opmart Lý Thường Kiệt",
+                  "Confidence": 96.1
+                }
+              },
+              {
+                "Type": {
+                  "Text": "INVOICE_RECEIPT_DATE",
+                  "Confidence": 95.8
+                },
+                "ValueDetection": {
+                  "Text": "2026-11-08",
+                  "Confidence": 95.8
+                }
+              },
+              {
+                "Type": {
+                  "Text": "INVOICE_RECEIPT_ID",
+                  "Confidence": 95.8
+                },
+                "ValueDetection": {
+                  "Text": "CM-20261108-1124",
+                  "Confidence": 95.8
+                }
+              },
+              {
+                "Type": {
+                  "Text": "TOTAL",
+                  "Confidence": 96.9
+                },
+                "ValueDetection": {
+                  "Text": "312.000 VND",
+                  "Confidence": 96.9
+                }
+              },
+              {
+                "Type": {
+                  "Text": "CURRENCY",
+                  "Confidence": 99.1
+                },
+                "ValueDetection": {
+                  "Text": "VND",
+                  "Confidence": 99.1
+                }
+              }
+            ],
+            "LineItemGroups": [
+              {
+                "LineItemGroupIndex": 1,
+                "LineItems": [
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 96.1
+                        },
+                        "ValueDetection": {
+                          "Text": "Thịt heo ba rọi khay 500g",
+                          "Confidence": 96.1
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 95.8
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 95.8
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 96.9
+                        },
+                        "ValueDetection": {
+                          "Text": "95.000",
+                          "Confidence": 96.9
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 96.9
+                        },
+                        "ValueDetection": {
+                          "Text": "95.000",
+                          "Confidence": 96.9
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 96.1
+                        },
+                        "ValueDetection": {
+                          "Text": "Rau cải ngọt VietGAP 500g",
+                          "Confidence": 96.1
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 95.8
+                        },
+                        "ValueDetection": {
+                          "Text": "2",
+                          "Confidence": 95.8
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 96.9
+                        },
+                        "ValueDetection": {
+                          "Text": "22.000",
+                          "Confidence": 96.9
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 96.9
+                        },
+                        "ValueDetection": {
+                          "Text": "44.000",
+                          "Confidence": 96.9
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 96.1
+                        },
+                        "ValueDetection": {
+                          "Text": "Dầu ăn Simply 1L",
+                          "Confidence": 96.1
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 95.8
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 95.8
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 96.9
+                        },
+                        "ValueDetection": {
+                          "Text": "68.000",
+                          "Confidence": 96.9
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 96.9
+                        },
+                        "ValueDetection": {
+                          "Text": "68.000",
+                          "Confidence": 96.9
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 96.1
+                        },
+                        "ValueDetection": {
+                          "Text": "Nước rửa chén Sunlight 1.5kg",
+                          "Confidence": 96.1
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 95.8
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 95.8
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 96.9
+                        },
+                        "ValueDetection": {
+                          "Text": "105.000",
+                          "Confidence": 96.9
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 96.9
+                        },
+                        "ValueDetection": {
+                          "Text": "105.000",
+                          "Confidence": 96.9
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "BlocksCount": 48
+          }
+        ]
+      }
+    },
+    {
+      "file_name": "07_grab_transport.png",
+      "sha256": "84b2cddde3f495b20f68c40e86d54aef9715e464a688a7636cf7f52e320fb190",
+      "expected_category": "TRANSPORT",
+      "expected_merchant": "Biên lai Cước xe GrabCar",
+      "expected_date": "2026-11-19",
+      "expected_total": 195000,
+      "expected_confidence": 96.33,
+      "is_low_confidence": false,
+      "textract_response": {
+        "DocumentMetadata": {
+          "Pages": 1
+        },
+        "ExpenseDocuments": [
+          {
+            "ExpenseIndex": 1,
+            "SummaryFields": [
+              {
+                "Type": {
+                  "Text": "VENDOR_NAME",
+                  "Confidence": 95.5
+                },
+                "ValueDetection": {
+                  "Text": "Biên lai Cước xe GrabCar",
+                  "Confidence": 95.5
+                }
+              },
+              {
+                "Type": {
+                  "Text": "INVOICE_RECEIPT_DATE",
+                  "Confidence": 96.1
+                },
+                "ValueDetection": {
+                  "Text": "2026-11-19",
+                  "Confidence": 96.1
+                }
+              },
+              {
+                "Type": {
+                  "Text": "INVOICE_RECEIPT_ID",
+                  "Confidence": 96.1
+                },
+                "ValueDetection": {
+                  "Text": "GRB-20261119-6630",
+                  "Confidence": 96.1
+                }
+              },
+              {
+                "Type": {
+                  "Text": "TOTAL",
+                  "Confidence": 97.4
+                },
+                "ValueDetection": {
+                  "Text": "195.000 VND",
+                  "Confidence": 97.4
+                }
+              },
+              {
+                "Type": {
+                  "Text": "CURRENCY",
+                  "Confidence": 99.1
+                },
+                "ValueDetection": {
+                  "Text": "VND",
+                  "Confidence": 99.1
+                }
+              }
+            ],
+            "LineItemGroups": [
+              {
+                "LineItemGroupIndex": 1,
+                "LineItems": [
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 95.5
+                        },
+                        "ValueDetection": {
+                          "Text": "Cước di chuyển GrabCar 4 chỗ",
+                          "Confidence": 95.5
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 96.1
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 96.1
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 97.4
+                        },
+                        "ValueDetection": {
+                          "Text": "175.000",
+                          "Confidence": 97.4
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 97.4
+                        },
+                        "ValueDetection": {
+                          "Text": "175.000",
+                          "Confidence": 97.4
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 95.5
+                        },
+                        "ValueDetection": {
+                          "Text": "Phí vào cổng sân bay",
+                          "Confidence": 95.5
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 96.1
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 96.1
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 97.4
+                        },
+                        "ValueDetection": {
+                          "Text": "20.000",
+                          "Confidence": 97.4
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 97.4
+                        },
+                        "ValueDetection": {
+                          "Text": "20.000",
+                          "Confidence": 97.4
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "BlocksCount": 36
+          }
+        ]
+      }
+    },
+    {
+      "file_name": "08_viettel_internet.png",
+      "sha256": "d5b94b4bc5ccd045dc173e3102a7f9d5892fa417dc91e724d44102862d03a3f4",
+      "expected_category": "UTILITIES",
+      "expected_merchant": "Tập đoàn Viễn thông Viettel",
+      "expected_date": "2026-11-27",
+      "expected_total": 260000,
+      "expected_confidence": 96.8,
+      "is_low_confidence": false,
+      "textract_response": {
+        "DocumentMetadata": {
+          "Pages": 1
+        },
+        "ExpenseDocuments": [
+          {
+            "ExpenseIndex": 1,
+            "SummaryFields": [
+              {
+                "Type": {
+                  "Text": "VENDOR_NAME",
+                  "Confidence": 96.8
+                },
+                "ValueDetection": {
+                  "Text": "Tập đoàn Viễn thông Viettel",
+                  "Confidence": 96.8
+                }
+              },
+              {
+                "Type": {
+                  "Text": "INVOICE_RECEIPT_DATE",
+                  "Confidence": 95.7
+                },
+                "ValueDetection": {
+                  "Text": "2026-11-27",
+                  "Confidence": 95.7
+                }
+              },
+              {
+                "Type": {
+                  "Text": "INVOICE_RECEIPT_ID",
+                  "Confidence": 95.7
+                },
+                "ValueDetection": {
+                  "Text": "VT-20261127-9045",
+                  "Confidence": 95.7
+                }
+              },
+              {
+                "Type": {
+                  "Text": "TOTAL",
+                  "Confidence": 97.9
+                },
+                "ValueDetection": {
+                  "Text": "260.000 VND",
+                  "Confidence": 97.9
+                }
+              },
+              {
+                "Type": {
+                  "Text": "CURRENCY",
+                  "Confidence": 99.1
+                },
+                "ValueDetection": {
+                  "Text": "VND",
+                  "Confidence": 99.1
+                }
+              }
+            ],
+            "LineItemGroups": [
+              {
+                "LineItemGroupIndex": 1,
+                "LineItems": [
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 96.8
+                        },
+                        "ValueDetection": {
+                          "Text": "Cước Internet FiberVNN Tháng 11",
+                          "Confidence": 96.8
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 95.7
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 95.7
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 97.9
+                        },
+                        "ValueDetection": {
+                          "Text": "220.000",
+                          "Confidence": 97.9
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 97.9
+                        },
+                        "ValueDetection": {
+                          "Text": "220.000",
+                          "Confidence": 97.9
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 96.8
+                        },
+                        "ValueDetection": {
+                          "Text": "Gói truyền hình TV360",
+                          "Confidence": 96.8
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 95.7
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 95.7
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 97.9
+                        },
+                        "ValueDetection": {
+                          "Text": "40.000",
+                          "Confidence": 97.9
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 97.9
+                        },
+                        "ValueDetection": {
+                          "Text": "40.000",
+                          "Confidence": 97.9
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "BlocksCount": 36
+          }
+        ]
+      }
+    },
+    {
+      "file_name": "09_katinat_blurry.png",
+      "sha256": "89a738d5873e00b3b42d922b247e06dc42ed4d4e914a02a1f08a88b0e50737cc",
+      "expected_category": "FOOD_BEVERAGE",
+      "expected_merchant": "Katinat Saigon Kafe - Đồng Khởi",
+      "expected_date": "2026-12-04",
+      "expected_total": 124000,
+      "expected_confidence": 76.4,
+      "is_low_confidence": true,
+      "textract_response": {
+        "DocumentMetadata": {
+          "Pages": 1
+        },
+        "ExpenseDocuments": [
+          {
+            "ExpenseIndex": 1,
+            "SummaryFields": [
+              {
+                "Type": {
+                  "Text": "VENDOR_NAME",
+                  "Confidence": 76.2
+                },
+                "ValueDetection": {
+                  "Text": "Katinat Saigon Kafe - Đồng Khởi",
+                  "Confidence": 76.2
+                }
+              },
+              {
+                "Type": {
+                  "Text": "INVOICE_RECEIPT_DATE",
+                  "Confidence": 74.8
+                },
+                "ValueDetection": {
+                  "Text": "2026-12-04",
+                  "Confidence": 74.8
+                }
+              },
+              {
+                "Type": {
+                  "Text": "INVOICE_RECEIPT_ID",
+                  "Confidence": 74.8
+                },
+                "ValueDetection": {
+                  "Text": "KT-20261204-0418",
+                  "Confidence": 74.8
+                }
+              },
+              {
+                "Type": {
+                  "Text": "TOTAL",
+                  "Confidence": 78.2
+                },
+                "ValueDetection": {
+                  "Text": "124.000 VND",
+                  "Confidence": 78.2
+                }
+              },
+              {
+                "Type": {
+                  "Text": "CURRENCY",
+                  "Confidence": 81.5
+                },
+                "ValueDetection": {
+                  "Text": "VND",
+                  "Confidence": 81.5
+                }
+              }
+            ],
+            "LineItemGroups": [
+              {
+                "LineItemGroupIndex": 1,
+                "LineItems": [
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 76.2
+                        },
+                        "ValueDetection": {
+                          "Text": "Bơ Già Dừa Non",
+                          "Confidence": 76.2
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 74.8
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 74.8
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 78.2
+                        },
+                        "ValueDetection": {
+                          "Text": "65.000",
+                          "Confidence": 78.2
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 78.2
+                        },
+                        "ValueDetection": {
+                          "Text": "65.000",
+                          "Confidence": 78.2
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 76.2
+                        },
+                        "ValueDetection": {
+                          "Text": "Trà Sữa Chôm Chôm",
+                          "Confidence": 76.2
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 74.8
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 74.8
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 78.2
+                        },
+                        "ValueDetection": {
+                          "Text": "59.000",
+                          "Confidence": 78.2
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 78.2
+                        },
+                        "ValueDetection": {
+                          "Text": "59.000",
+                          "Confidence": 78.2
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "BlocksCount": 36
+          }
+        ]
+      }
+    },
+    {
+      "file_name": "10_fahasa_bookstore.png",
+      "sha256": "a71641a7eeb45f56fcc2c2c07174f9a18e1e9cd50a7cedd7b1f0c66063c7d182",
+      "expected_category": "OTHER",
+      "expected_merchant": "Nhà sách Fahasa - Nguyễn Huệ",
+      "expected_date": "2026-12-15",
+      "expected_total": 285000,
+      "expected_confidence": 96.83,
+      "is_low_confidence": false,
+      "textract_response": {
+        "DocumentMetadata": {
+          "Pages": 1
+        },
+        "ExpenseDocuments": [
+          {
+            "ExpenseIndex": 1,
+            "SummaryFields": [
+              {
+                "Type": {
+                  "Text": "VENDOR_NAME",
+                  "Confidence": 96.7
+                },
+                "ValueDetection": {
+                  "Text": "Nhà sách Fahasa - Nguyễn Huệ",
+                  "Confidence": 96.7
+                }
+              },
+              {
+                "Type": {
+                  "Text": "INVOICE_RECEIPT_DATE",
+                  "Confidence": 96.3
+                },
+                "ValueDetection": {
+                  "Text": "2026-12-15",
+                  "Confidence": 96.3
+                }
+              },
+              {
+                "Type": {
+                  "Text": "INVOICE_RECEIPT_ID",
+                  "Confidence": 96.3
+                },
+                "ValueDetection": {
+                  "Text": "FHS-20261215-2219",
+                  "Confidence": 96.3
+                }
+              },
+              {
+                "Type": {
+                  "Text": "TOTAL",
+                  "Confidence": 97.5
+                },
+                "ValueDetection": {
+                  "Text": "285.000 VND",
+                  "Confidence": 97.5
+                }
+              },
+              {
+                "Type": {
+                  "Text": "CURRENCY",
+                  "Confidence": 99.1
+                },
+                "ValueDetection": {
+                  "Text": "VND",
+                  "Confidence": 99.1
+                }
+              }
+            ],
+            "LineItemGroups": [
+              {
+                "LineItemGroupIndex": 1,
+                "LineItems": [
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 96.7
+                        },
+                        "ValueDetection": {
+                          "Text": "Sổ tay bìa da A5 cao cấp",
+                          "Confidence": 96.7
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 96.3
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 96.3
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 97.5
+                        },
+                        "ValueDetection": {
+                          "Text": "85.000",
+                          "Confidence": 97.5
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 97.5
+                        },
+                        "ValueDetection": {
+                          "Text": "85.000",
+                          "Confidence": 97.5
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 96.7
+                        },
+                        "ValueDetection": {
+                          "Text": "Bút gel Thiên Long (Hộp 5)",
+                          "Confidence": 96.7
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 96.3
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 96.3
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 97.5
+                        },
+                        "ValueDetection": {
+                          "Text": "45.000",
+                          "Confidence": 97.5
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 97.5
+                        },
+                        "ValueDetection": {
+                          "Text": "45.000",
+                          "Confidence": 97.5
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "LineItemExpenseFields": [
+                      {
+                        "Type": {
+                          "Text": "ITEM",
+                          "Confidence": 96.7
+                        },
+                        "ValueDetection": {
+                          "Text": "Sách Kiến trúc Đám mây AWS",
+                          "Confidence": 96.7
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "QUANTITY",
+                          "Confidence": 96.3
+                        },
+                        "ValueDetection": {
+                          "Text": "1",
+                          "Confidence": 96.3
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "UNIT_PRICE",
+                          "Confidence": 97.5
+                        },
+                        "ValueDetection": {
+                          "Text": "155.000",
+                          "Confidence": 97.5
+                        }
+                      },
+                      {
+                        "Type": {
+                          "Text": "PRICE",
+                          "Confidence": 97.5
+                        },
+                        "ValueDetection": {
+                          "Text": "155.000",
+                          "Confidence": 97.5
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "BlocksCount": 42
+          }
+        ]
+      }
+    }
+  ]
+}
