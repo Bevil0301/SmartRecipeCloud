@@ -1,0 +1,223 @@
+openapi: 3.0.3
+info:
+  title: SmartReceipt Cloud VN API
+  version: 1.0.0
+  description: API Serverless quan ly, quet OCR Textract va phan tich chi tieu hoa don tai Viet Nam
+servers:
+  - url: http://127.0.0.1:8000
+    description: May chu mo phong Cloud cuc bo (Local FastAPI)
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+paths:
+  /api/auth/register:
+    post:
+      summary: Dang ky tai khoan moi
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+                full_name:
+                  type: string
+      responses:
+        '201':
+          description: Dang ky thanh cong
+  /api/auth/login:
+    post:
+      summary: Dang nhap tai khoan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Dang nhap thanh cong
+  /api/auth/demo:
+    post:
+      summary: Dang nhap nhanh bang tai khoan Demo
+      responses:
+        '200':
+          description: Tra ve token va thong tin tai khoan demo
+  /api/receipts/presigned-url:
+    post:
+      summary: Xin Presigned PUT URL de tai anh len S3
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [file_name]
+              properties:
+                file_name:
+                  type: string
+                content_type:
+                  type: string
+      responses:
+        '200':
+          description: Tra ve upload_url, s3_key, expires_in
+  /api/receipts/image-url:
+    get:
+      summary: Xin Presigned GET URL de xem anh hoa don goc tren S3
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: s3_key
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Tra ve download_url, s3_key, expires_in
+        '403':
+          description: Khong co quyen truy cap anh cua nguoi dung khac
+  /api/receipts/scan:
+    post:
+      summary: Goi Textract AnalyzeExpense de trich xuat du lieu hoa don
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [s3_key]
+              properties:
+                s3_key:
+                  type: string
+      responses:
+        '200':
+          description: Ket qua trich xuat va phan loai danh muc
+  /api/receipts:
+    post:
+      summary: Luu hoa don moi vao DynamoDB
+      security:
+        - BearerAuth: []
+      responses:
+        '201':
+          description: Da luu hoa don
+    get:
+      summary: Lay danh sach hoa don cua nguoi dung hien tai
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: month
+          in: query
+          schema:
+            type: string
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: q
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Danh sach hoa don
+  /api/receipts/{receipt_id}:
+    get:
+      summary: Xem chi tiet mot hoa don
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: receipt_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Chi tiet hoa don
+    put:
+      summary: Cap nhat thong tin hoa don
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: receipt_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Da cap nhat hoa don
+    delete:
+      summary: Xoa hoa don va anh S3 lien quan
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: receipt_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Da xoa hoa don
+  /api/analytics:
+    get:
+      summary: Thong ke chi tieu theo thang, danh muc va han muc
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: month
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Du lieu thong ke chi tieu
+  /api/profile/budget:
+    get:
+      summary: Lay han muc chi tieu hang thang
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Han muc chi tieu hien tai
+    put:
+      summary: Cap nhat han muc chi tieu hang thang
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Da cap nhat han muc
+  /api/sample-receipts:
+    get:
+      summary: Lay danh sach 10 anh hoa don mau
+      responses:
+        '200':
+          description: Danh sach hoa don mau
+  /api/cloud/telemetry:
+    get:
+      summary: Xem nhat ky CloudWatch Telemetry cuc bo
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Thong tin cau hinh Cloud va log Lambda

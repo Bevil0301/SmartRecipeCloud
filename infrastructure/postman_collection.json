@@ -1,0 +1,135 @@
+{
+  "info": {
+    "name": "SmartReceipt Cloud VN API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "s3_key",
+      "value": ""
+    },
+    {
+      "key": "receipt_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Demo Login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/demo"
+      }
+    },
+    {
+      "name": "2. Get Presigned Upload URL",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"file_name\": \"01_highlands_coffee.png\", \"content_type\": \"image/png\"}"
+        },
+        "url": "{{baseUrl}}/api/receipts/presigned-url"
+      }
+    },
+    {
+      "name": "3. Scan Receipt (Textract)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"s3_key\": \"{{s3_key}}\"}"
+        },
+        "url": "{{baseUrl}}/api/receipts/scan"
+      }
+    },
+    {
+      "name": "4. Save Receipt (DynamoDB)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"s3_key\": \"{{s3_key}}\", \"merchant_name\": \"Highlands Coffee\", \"receipt_date\": \"2026-12-15\", \"total_amount\": 124000, \"category\": \"FOOD_BEVERAGE\"}"
+        },
+        "url": "{{baseUrl}}/api/receipts"
+      }
+    },
+    {
+      "name": "5. List Receipts",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/receipts"
+      }
+    },
+    {
+      "name": "6. Analytics Summary",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/analytics?month=2026-12"
+      }
+    },
+    {
+      "name": "7. CloudWatch Telemetry",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/cloud/telemetry"
+      }
+    }
+  ]
+}

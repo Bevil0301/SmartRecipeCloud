@@ -1,0 +1,444 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: SmartReceipt Cloud VN - Ha tang Serverless quan ly va quet hoa don thong minh tren AWS
+
+Parameters:
+  EnvironmentName:
+    Type: String
+    Default: prod
+    AllowedValues:
+      - dev
+      - staging
+      - prod
+  UseLabRole:
+    Type: String
+    Default: 'false'
+    AllowedValues:
+      - 'true'
+      - 'false'
+  LabRoleArn:
+    Type: String
+    Default: ''
+
+Conditions:
+  UseExistingLabRole: !Equals [!Ref UseLabRole, 'true']
+  CreateCustomRoles: !Not [!Condition UseExistingLabRole]
+
+Globals:
+  Function:
+    Runtime: python3.11
+    Timeout: 30
+    MemorySize: 256
+    Environment:
+      Variables:
+        STORAGE_MODE: aws
+        RECEIPTS_BUCKET: !Ref ReceiptsBucket
+        RECEIPTS_TABLE: !Ref ReceiptsTable
+        USERS_TABLE: !Ref UsersTable
+        APP_REGION: !Ref AWS::Region
+
+Resources:
+  ReceiptsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub 'smartreceipt-receipts-${AWS::AccountId}-${AWS::Region}'
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      CorsConfiguration:
+        CorsRules:
+          - AllowedHeaders:
+              - '*'
+            AllowedMethods:
+              - PUT
+              - GET
+              - HEAD
+            AllowedOrigins:
+              - '*'
+            MaxAge: 3000
+      LifecycleConfiguration:
+        Rules:
+          - Id: ArchiveOldReceipts
+            Status: Enabled
+            Transitions:
+              - TransitionInDays: 90
+                StorageClass: STANDARD_IA
+            ExpirationInDays: 730
+
+  FrontendBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub 'smartreceipt-web-${AWS::AccountId}-${AWS::Region}'
+      WebsiteConfiguration:
+        IndexDocument: index.html
+        ErrorDocument: index.html
+
+  ReceiptsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub 'SmartReceipt_Receipts_${EnvironmentName}'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: user_id
+          AttributeType: S
+        - AttributeName: receipt_id
+          AttributeType: S
+        - AttributeName: receipt_date
+          AttributeType: S
+      KeySchema:
+        - AttributeName: user_id
+          KeyType: HASH
+        - AttributeName: receipt_id
+          KeyType: RANGE
+      GlobalSecondaryIndexes:
+        - IndexName: UserDateIndex
+          KeySchema:
+            - AttributeName: user_id
+              KeyType: HASH
+            - AttributeName: receipt_date
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  UsersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub 'SmartReceipt_Users_${EnvironmentName}'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: user_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: user_id
+          KeyType: HASH
+
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub 'SmartReceiptUserPool_${EnvironmentName}'
+      UsernameAttributes:
+        - email
+      AutoVerifiedAttributes:
+        - email
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireLowercase: true
+          RequireUppercase: true
+          RequireNumbers: true
+          RequireSymbols: false
+      Schema:
+        - Name: email
+          AttributeDataType: String
+          Required: true
+          Mutable: true
+        - Name: name
+          AttributeDataType: String
+          Required: false
+          Mutable: true
+
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: !Sub 'SmartReceiptWebClient_${EnvironmentName}'
+      UserPoolId: !Ref UserPool
+      GenerateSecret: false
+      ExplicitAuthFlows:
+        - ALLOW_USER_PASSWORD_AUTH
+        - ALLOW_USER_SRP_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+
+  SmartReceiptApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: !Ref EnvironmentName
+      Cors:
+        AllowMethods: "'GET,POST,PUT,DELETE,OPTIONS'"
+        AllowHeaders: "'Content-Type,Authorization'"
+        AllowOrigin: "'*'"
+      Auth:
+        DefaultAuthorizer: CognitoAuthorizer
+        Authorizers:
+          CognitoAuthorizer:
+            UserPoolArn: !GetAtt UserPool.Arn
+
+  GetPresignedUrlRole:
+    Type: AWS::IAM::Role
+    Condition: CreateCustomRoles
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: PresignedUrlS3Policy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - s3:PutObject
+                Resource: !Sub '${ReceiptsBucket.Arn}/receipts/*'
+
+  ScanReceiptRole:
+    Type: AWS::IAM::Role
+    Condition: CreateCustomRoles
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: ScanReceiptPolicy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - s3:GetObject
+                Resource: !Sub '${ReceiptsBucket.Arn}/receipts/*'
+              - Effect: Allow
+                Action:
+                  - textract:AnalyzeExpense
+                Resource: '*'
+
+  ReceiptsCrudRole:
+    Type: AWS::IAM::Role
+    Condition: CreateCustomRoles
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: ReceiptsCrudPolicy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - dynamodb:GetItem
+                  - dynamodb:PutItem
+                  - dynamodb:UpdateItem
+                  - dynamodb:DeleteItem
+                  - dynamodb:Query
+                Resource:
+                  - !GetAtt ReceiptsTable.Arn
+                  - !Sub '${ReceiptsTable.Arn}/index/*'
+                  - !GetAtt UsersTable.Arn
+              - Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:DeleteObject
+                Resource: !Sub '${ReceiptsBucket.Arn}/receipts/*'
+
+  AnalyticsSummaryRole:
+    Type: AWS::IAM::Role
+    Condition: CreateCustomRoles
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: AnalyticsReadPolicy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - dynamodb:Query
+                  - dynamodb:GetItem
+                Resource:
+                  - !GetAtt ReceiptsTable.Arn
+                  - !Sub '${ReceiptsTable.Arn}/index/*'
+                  - !GetAtt UsersTable.Arn
+
+  GetPresignedUrlFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub 'smartreceipt-get-presigned-url-${EnvironmentName}'
+      CodeUri: ../backend/
+      Handler: get_presigned_url.handler.lambda_handler
+      Role: !If [UseExistingLabRole, !Ref LabRoleArn, !GetAtt GetPresignedUrlRole.Arn]
+      Events:
+        GetPresignedUrlApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref SmartReceiptApi
+            Path: /api/receipts/presigned-url
+            Method: post
+
+  ScanReceiptFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub 'smartreceipt-scan-receipt-${EnvironmentName}'
+      CodeUri: ../backend/
+      Handler: scan_receipt.handler.lambda_handler
+      Role: !If [UseExistingLabRole, !Ref LabRoleArn, !GetAtt ScanReceiptRole.Arn]
+      Events:
+        ScanReceiptApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref SmartReceiptApi
+            Path: /api/receipts/scan
+            Method: post
+
+  ReceiptsCrudFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub 'smartreceipt-receipts-crud-${EnvironmentName}'
+      CodeUri: ../backend/
+      Handler: receipts_crud.handler.lambda_handler
+      Role: !If [UseExistingLabRole, !Ref LabRoleArn, !GetAtt ReceiptsCrudRole.Arn]
+      Events:
+        CreateReceiptApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref SmartReceiptApi
+            Path: /api/receipts
+            Method: post
+        ListReceiptsApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref SmartReceiptApi
+            Path: /api/receipts
+            Method: get
+        GetReceiptApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref SmartReceiptApi
+            Path: /api/receipts/{receipt_id}
+            Method: get
+        UpdateReceiptApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref SmartReceiptApi
+            Path: /api/receipts/{receipt_id}
+            Method: put
+        DeleteReceiptApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref SmartReceiptApi
+            Path: /api/receipts/{receipt_id}
+            Method: delete
+        ImageUrlApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref SmartReceiptApi
+            Path: /api/receipts/image-url
+            Method: get
+        GetBudgetApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref SmartReceiptApi
+            Path: /api/profile/budget
+            Method: get
+        UpdateBudgetApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref SmartReceiptApi
+            Path: /api/profile/budget
+            Method: put
+
+  AnalyticsSummaryFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub 'smartreceipt-analytics-summary-${EnvironmentName}'
+      CodeUri: ../backend/
+      Handler: analytics_summary.handler.lambda_handler
+      Role: !If [UseExistingLabRole, !Ref LabRoleArn, !GetAtt AnalyticsSummaryRole.Arn]
+      Events:
+        GetAnalyticsApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref SmartReceiptApi
+            Path: /api/analytics
+            Method: get
+
+  GetPresignedUrlLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${GetPresignedUrlFunction}'
+      RetentionInDays: 14
+
+  ScanReceiptLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${ScanReceiptFunction}'
+      RetentionInDays: 14
+
+  ReceiptsCrudLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${ReceiptsCrudFunction}'
+      RetentionInDays: 14
+
+  AnalyticsSummaryLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${AnalyticsSummaryFunction}'
+      RetentionInDays: 14
+
+  LambdaErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub 'SmartReceipt-Lambda-Errors-${EnvironmentName}'
+      AlarmDescription: Canh bao khi AWS Lambda phat sinh loi trong he thong SmartReceipt Cloud VN
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 5
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+
+Outputs:
+  ApiEndpoint:
+    Description: URL goc cua API Gateway
+    Value: !Sub 'https://${SmartReceiptApi}.execute-api.${AWS::Region}.amazonaws.com/${EnvironmentName}'
+  ReceiptsBucketName:
+    Description: Ten S3 Bucket rieng tu luu anh hoa don
+    Value: !Ref ReceiptsBucket
+  FrontendBucketName:
+    Description: Ten S3 Bucket luu giao dien tinh React
+    Value: !Ref FrontendBucket
+  UserPoolId:
+    Description: ID cua Cognito User Pool
+    Value: !Ref UserPool
+  UserPoolClientId:
+    Description: ID cua Cognito App Client
+    Value: !Ref UserPoolClient
+  ReceiptsTableName:
+    Description: Ten bang DynamoDB luu hoa don
+    Value: !Ref ReceiptsTable
+  UsersTableName:
+    Description: Ten bang DynamoDB luu ho so va ngan sach nguoi dung
+    Value: !Ref UsersTable

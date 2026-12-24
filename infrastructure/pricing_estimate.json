@@ -1,0 +1,147 @@
+{
+  "project": "SmartReceipt Cloud VN",
+  "region": "ap-southeast-1 (Singapore)",
+  "currency": "USD",
+  "exchange_rate_vnd": 25400,
+  "aws_free_tier_notes": "AWS Free Tier áp dụng cho 12 tháng đầu (S3 5GB, API Gateway 1M requests, Textract 100 trang/tháng trong 3 tháng đầu) và Always Free (Lambda 1M requests + 400000 GB-s/tháng, DynamoDB 25GB + 25 WCU/RCU, Cognito 50000 MAU, CloudWatch 5GB Logs).",
+  "scenarios": [
+    {
+      "name": "Nhóm nhỏ / Sinh viên (100 hóa đơn/tháng)",
+      "receipts_per_month": 100,
+      "active_users": 5,
+      "services": {
+        "amazon_textract_analyze_expense": {
+          "unit_price_usd": 0.01,
+          "usage": "100 trang",
+          "cost_within_free_tier_usd": 0.0,
+          "cost_after_free_tier_usd": 1.0
+        },
+        "aws_lambda": {
+          "usage": "600 invocations, 256MB, 300ms",
+          "cost_within_free_tier_usd": 0.0,
+          "cost_after_free_tier_usd": 0.0
+        },
+        "amazon_api_gateway": {
+          "usage": "600 REST API requests",
+          "cost_within_free_tier_usd": 0.0,
+          "cost_after_free_tier_usd": 0.002
+        },
+        "amazon_s3": {
+          "usage": "0.1 GB lưu trữ + 200 PUT/GET",
+          "cost_within_free_tier_usd": 0.0,
+          "cost_after_free_tier_usd": 0.004
+        },
+        "amazon_dynamodb": {
+          "usage": "100 writes + 500 reads On-Demand",
+          "cost_within_free_tier_usd": 0.0,
+          "cost_after_free_tier_usd": 0.001
+        },
+        "amazon_cognito": {
+          "usage": "5 MAU",
+          "cost_within_free_tier_usd": 0.0,
+          "cost_after_free_tier_usd": 0.0
+        },
+        "amazon_cloudwatch": {
+          "usage": "0.05 GB Logs + 1 Alarm",
+          "cost_within_free_tier_usd": 0.0,
+          "cost_after_free_tier_usd": 0.1
+        }
+      },
+      "total_within_free_tier_usd": 0.0,
+      "total_after_free_tier_usd": 1.11,
+      "total_after_free_tier_vnd": 28194
+    },
+    {
+      "name": "Văn phòng / Nhóm Startup (500 hóa đơn/tháng)",
+      "receipts_per_month": 500,
+      "active_users": 25,
+      "services": {
+        "amazon_textract_analyze_expense": {
+          "unit_price_usd": 0.01,
+          "usage": "500 trang",
+          "cost_within_free_tier_usd": 4.0,
+          "cost_after_free_tier_usd": 5.0
+        },
+        "aws_lambda": {
+          "usage": "3000 invocations, 256MB, 300ms",
+          "cost_within_free_tier_usd": 0.0,
+          "cost_after_free_tier_usd": 0.0
+        },
+        "amazon_api_gateway": {
+          "usage": "3000 REST API requests",
+          "cost_within_free_tier_usd": 0.0,
+          "cost_after_free_tier_usd": 0.011
+        },
+        "amazon_s3": {
+          "usage": "0.5 GB lưu trữ + 1500 PUT/GET",
+          "cost_within_free_tier_usd": 0.0,
+          "cost_after_free_tier_usd": 0.02
+        },
+        "amazon_dynamodb": {
+          "usage": "500 writes + 2500 reads On-Demand",
+          "cost_within_free_tier_usd": 0.0,
+          "cost_after_free_tier_usd": 0.002
+        },
+        "amazon_cognito": {
+          "usage": "25 MAU",
+          "cost_within_free_tier_usd": 0.0,
+          "cost_after_free_tier_usd": 0.0
+        },
+        "amazon_cloudwatch": {
+          "usage": "0.2 GB Logs + 1 Alarm",
+          "cost_within_free_tier_usd": 0.0,
+          "cost_after_free_tier_usd": 0.1
+        }
+      },
+      "total_within_free_tier_usd": 4.0,
+      "total_after_free_tier_usd": 5.13,
+      "total_after_free_tier_vnd": 130302
+    },
+    {
+      "name": "Doanh nghiệp vừa (5000 hóa đơn/tháng)",
+      "receipts_per_month": 5000,
+      "active_users": 200,
+      "services": {
+        "amazon_textract_analyze_expense": {
+          "unit_price_usd": 0.01,
+          "usage": "5000 trang",
+          "cost_within_free_tier_usd": 49.0,
+          "cost_after_free_tier_usd": 50.0
+        },
+        "aws_lambda": {
+          "usage": "30000 invocations, 256MB, 300ms",
+          "cost_within_free_tier_usd": 0.0,
+          "cost_after_free_tier_usd": 0.04
+        },
+        "amazon_api_gateway": {
+          "usage": "30000 REST API requests",
+          "cost_within_free_tier_usd": 0.0,
+          "cost_after_free_tier_usd": 0.11
+        },
+        "amazon_s3": {
+          "usage": "5.0 GB lưu trữ + 15000 PUT/GET",
+          "cost_within_free_tier_usd": 0.0,
+          "cost_after_free_tier_usd": 0.2
+        },
+        "amazon_dynamodb": {
+          "usage": "5000 writes + 25000 reads On-Demand",
+          "cost_within_free_tier_usd": 0.0,
+          "cost_after_free_tier_usd": 0.02
+        },
+        "amazon_cognito": {
+          "usage": "200 MAU",
+          "cost_within_free_tier_usd": 0.0,
+          "cost_after_free_tier_usd": 0.0
+        },
+        "amazon_cloudwatch": {
+          "usage": "1.0 GB Logs + 1 Alarm",
+          "cost_within_free_tier_usd": 0.0,
+          "cost_after_free_tier_usd": 0.6
+        }
+      },
+      "total_within_free_tier_usd": 49.0,
+      "total_after_free_tier_usd": 50.97,
+      "total_after_free_tier_vnd": 1294638
+    }
+  ]
+}
